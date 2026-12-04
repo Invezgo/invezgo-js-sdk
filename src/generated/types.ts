@@ -3658,7 +3658,7 @@ export interface TopRitelParams {
 
 /** Query parameters for `GET /analysis/running-trade/{code}`. */
 export interface StockRunningTradeParams {
-  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Format: `YYYY-MM-DD`. Example: `2026-03-25`. */
+  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Format: `YYYY-MM-DD`. Example: `2026-11-30`. */
   date: string;
   /** Nomor halaman, dimulai dari 1. Default: `1`. Min: `1`. Example: `1`. */
   page?: number;
@@ -3744,19 +3744,19 @@ export interface MultiTimeChartParams {
   from: string;
   /** Tanggal akhir periode (`YYYY-MM-DD`). Harus lebih besar atau sama dengan `from`. Format: `YYYY-MM-DD`. Example: `2024-12-31`. */
   to: string;
-  /** Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 3 bulan, `5` = 6 bulan, `15` = 12 bulan, lainnya 24 bulan. Opsional, default `D`; harus huruf kapital. Default: `D`. Example: `D`. */
+  /** Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 1 bulan, `5` = 2 bulan, `15` = 4 bulan, `30` = 6 bulan, `60` = 12 bulan, `D`/`W`/`M` = 24 bulan. Opsional, default `D`; harus huruf kapital. Default: `D`. Example: `D`. */
   timeframe?: "1" | "5" | "15" | "30" | "60" | "D" | "W" | "M";
 }
 
 /** Query parameters for `GET /analysis/large-orders/{code}`. */
 export interface LargeOrdersParams {
-  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Format: `YYYY-MM-DD`. Example: `2024-12-30`. */
+  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Format: `YYYY-MM-DD`. Example: `2026-11-30`. */
   date: string;
 }
 
 /** Query parameters for `GET /analysis/candle-brokers/{code}`. */
 export interface CandleBrokersParams {
-  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Format: `YYYY-MM-DD`. Example: `2024-12-30`. */
+  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Format: `YYYY-MM-DD`. Example: `2026-11-30`. */
   date: string;
   /** Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`). Example: `09:00:00`. */
   timefrom: string;
@@ -3766,7 +3766,7 @@ export interface CandleBrokersParams {
 
 /** Query parameters for `GET /analysis/footprint/{code}`. */
 export interface FootprintParams {
-  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Format: `YYYY-MM-DD`. Example: `2024-12-30`. */
+  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Format: `YYYY-MM-DD`. Example: `2026-11-30`. */
   date: string;
 }
 
@@ -3992,7 +3992,7 @@ export interface InventoryBrokerChartParams {
 
 /** Query parameters for `GET /analysis/momentum-chart/{code}`. */
 export interface MomentumChartParams {
-  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Format: `YYYY-MM-DD`. Example: `2024-12-30`. */
+  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Format: `YYYY-MM-DD`. Example: `2026-11-30`. */
   date: string;
   /** Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Min: `1`. Max: `365`. Example: `60`. */
   range: number;
@@ -4002,7 +4002,7 @@ export interface MomentumChartParams {
 
 /** Query parameters for `GET /analysis/intraday-inventory-chart/{code}`. */
 export interface IntradayInventoryChartParams {
-  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Format: `YYYY-MM-DD`. Example: `2024-12-30`. */
+  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Format: `YYYY-MM-DD`. Example: `2026-11-30`. */
   date: string;
   /** Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Min: `1`. Max: `365`. Example: `60`. */
   range: number;
@@ -4022,7 +4022,7 @@ export interface IntradayInventoryChartParams {
 
 /** Query parameters for `GET /analysis/sankey-chart/{code}`. */
 export interface SankeyChartParams {
-  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Format: `YYYY-MM-DD`. Example: `2024-12-30`. */
+  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Format: `YYYY-MM-DD`. Example: `2026-11-30`. */
   date: string;
   /** Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. Example: `value`. */
   type: "value" | "volume";
@@ -4036,15 +4036,15 @@ export interface SankeyChartParams {
 
 /** Query parameters for `GET /analysis/price-table/{code}`. */
 export interface PriceTableParams {
-  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Format: `YYYY-MM-DD`. Example: `2024-12-30`. */
+  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Format: `YYYY-MM-DD`. Example: `2026-11-30`. */
   date: string;
 }
 
 /** Query parameters for `GET /analysis/time-table/{code}`. */
 export interface TimeTableParams {
-  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Format: `YYYY-MM-DD`. Example: `2024-12-30`. */
+  /** Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). Format: `YYYY-MM-DD`. Example: `2026-11-30`. */
   date: string;
-  /** Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Min: `1`. Max: `365`. Example: `60`. */
+  /** Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. Min: `1`. Max: `60`. Example: `60`. */
   range: number;
 }
 

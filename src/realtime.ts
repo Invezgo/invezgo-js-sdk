@@ -18,12 +18,16 @@ export interface RealtimeTrade {
   /** `HHMMSS` (WIB). */
   time: string;
   code: string;
+  /** Board: `RG` (regular), `NG` (negotiated) or `TN` (cash). */
+  board: 'RG' | 'NG' | 'TN';
   price: number;
+  /** Lots; fractional `NG` volume is rounded. */
   lot: number;
-  /** Rupiah: `price * lot * 100`. */
+  /** Rupiah: `price * lot * 100`, from the unrounded volume. */
   value: number;
   change: number;
-  side: 'buy' | 'sell';
+  /** Aggressor side; `null` on `NG` and `TN`, which have none. */
+  side: 'buy' | 'sell' | null;
 }
 
 export type RealtimeChannel = 'trades' | 'orderbook' | 'stock' | 'index';

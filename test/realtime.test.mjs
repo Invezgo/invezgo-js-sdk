@@ -117,7 +117,7 @@ test('realtime: auth headers, queued subscriptions replayed on connected, messag
     { op: 'ping' },
   ]);
 
-  const trades = { type: 'trades', ts: 1793240653184, data: [{ id: '202610290000255958', time: '092413', code: 'ISAT', price: 1465.5, lot: 9, value: 1318500, change: -105, side: 'buy' }] };
+  const trades = { type: 'trades', ts: 1793240653184, data: [{ id: '202610290000255958', time: '092413', code: 'ISAT', board: 'RG', price: 1465.5, lot: 9, value: 1318500, change: -105, side: 'buy' }, { id: '202612040000552146', time: '110430', code: 'BBCA', board: 'NG', price: 5975, lot: 56, value: 33460000, change: 0, side: null }] };
   const book = { type: 'orderbook', code: 'BBCA', side: 'bid', levels: [{ price: 9875, lot: 10 }], seq: null };
   c.send({ type: 'subscribed', channel: 'trades', codes: '*', min_lot: 0, min_value: 0 });
   c.send(trades);

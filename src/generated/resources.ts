@@ -591,6 +591,8 @@ export class AnalysisResource {
    *   - type: Action type based on the aggressor order (BUY, SELL, or UNKNOWN)
    *   - avg_price: Average price (Rupiah); equals price when unavailable
    *
+   * Limited to data for the last 3 months
+   *
    * `GET /analysis/running-trade/{code}` — cached (`cache.realtimeTtl`).
    * @see https://invezgo.com/id/dashboard
    *
@@ -843,9 +845,9 @@ export class AnalysisResource {
   }
 
   /**
-   * Stock/Index Multi Timeframe Chart
+   * Stock Multi Timeframe Chart
    *
-   * Get multi-timeframe chart data for stocks or indexes.
+   * Get multi-timeframe chart data for stocks.
    *
    * Response:
    * - date: Candle start time (WIB (UTC+7) DateTime, e.g. 2026-10-16T09:01:00.000Z = 16 Oct 2026 09:01 WIB; the Z suffix does not mean UTC, do not convert the time zone)
@@ -857,7 +859,6 @@ export class AnalysisResource {
    *
    * Supports:
    * - Stocks (e.g., BBCA, BBRI, TLKM)
-   * - Indexes (e.g., COMPOSITE, LQ45, IDX30)
    *
    * Available Timeframes & Limitations:
    * - 1: 1 minute (Limitation: Last 3 Months)
@@ -880,7 +881,7 @@ export class AnalysisResource {
    * `GET /analysis/chart/multi-time/{code}` — cached (`cache.realtimeTtl`).
    * @see https://invezgo.com/id/chart/BBCA
    *
-   * @param code Kode saham (mis. `BBCA`) atau kode indeks (mis. `COMPOSITE`). Daftar kode tersedia di `/analysis/list/stock` dan `/analysis/list/index`. Example: `BBCA`.
+   * @param code Kode saham (mis. `BBCA`). Daftar kode tersedia di `/analysis/list/stock`. Example: `BBCA`.
    * @param params Query parameters.
    * @param options Per-request options (e.g. `signal`).
    * @returns MultiTimeChartResponse
@@ -909,8 +910,7 @@ export class AnalysisResource {
    *
    * Update: Real-time
    *
-   * Limited to data for the last 2 years
-   * Initial Data: 2010-01-01 [ENTERPRISE]
+   * Limited to data for the last 3 months
    *
    * `GET /analysis/large-orders/{code}` — cached (`cache.realtimeTtl`).
    * @see https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5
@@ -944,8 +944,7 @@ export class AnalysisResource {
    *
    * Update: Real-time
    *
-   * Limited to data for the last 2 years
-   * Initial Data: 2010-01-01 [ENTERPRISE]
+   * Limited to data for the last 3 months
    *
    * `GET /analysis/candle-brokers/{code}` — cached (`cache.ttl`).
    * @see https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5
@@ -978,8 +977,7 @@ export class AnalysisResource {
    *
    * Update: Real-time
    *
-   * Limited to data for the last 2 years
-   * Initial Data: 2010-01-01 [ENTERPRISE]
+   * Limited to data for the last 3 months
    *
    * `GET /analysis/footprint/{code}` — cached (`cache.realtimeTtl`).
    * @see https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5
@@ -1874,8 +1872,7 @@ export class AnalysisResource {
    *
    * Update: Real-time
    *
-   * Limited to data for the last 2 years
-   * Initial Data: 2010-01-01 [ENTERPRISE]
+   * Limited to data for the last 3 months
    *
    * `GET /analysis/momentum-chart/{code}` — cached (`cache.realtimeTtl`).
    * @see https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5
@@ -1911,8 +1908,7 @@ export class AnalysisResource {
    *
    * Update: End of Day (EOD) every day at 18:00 WIB
    *
-   * Limited to data for the last 2 years
-   * Initial Data: Past 2 months [ENTERPRISE]
+   * Limited to data for the last 3 months
    *
    * `GET /analysis/intraday-inventory-chart/{code}` — cached (`cache.ttl`).
    * @see https://invezgo.com/id/analysis/summary/stock/BBCA?transaction=true&investor=all
@@ -1941,8 +1937,7 @@ export class AnalysisResource {
    *
    * Update: End of Day (EOD) every day at 18:00 WIB
    *
-   * Limited to data for the last 2 years
-   * Initial Data: Past 2 months [ENTERPRISE]
+   * Limited to data for the last 3 months
    *
    * `GET /analysis/sankey-chart/{code}` — cached (`cache.ttl`).
    * @see https://invezgo.com/id/analysis/summary/stock/BBCA?transaction=true&investor=all
@@ -1970,8 +1965,7 @@ export class AnalysisResource {
    *
    * Update: Real-time
    *
-   * Limited to data for the last 2 years
-   * Initial Data: Past 2 months [ENTERPRISE]
+   * Limited to data for the last 3 months
    *
    * `GET /analysis/price-table/{code}` — cached (`cache.realtimeTtl`).
    * @see https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5
@@ -1999,8 +1993,7 @@ export class AnalysisResource {
    *
    * Update: Real-time
    *
-   * Limited to data for the last 2 years
-   * Initial Data: Past 2 months [ENTERPRISE]
+   * Limited to data for the last 3 months
    *
    * `GET /analysis/time-table/{code}` — cached (`cache.realtimeTtl`).
    * @see https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5
