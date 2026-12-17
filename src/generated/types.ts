@@ -2181,7 +2181,7 @@ export interface InsiderChartItem {
 export interface FinancialStatementResponse {
   /** Hierarchical statement accounts (BS/IS/CF per `statement`) ordered by display_order; accounts whose values are all 0 are omitted; null when no account has a value */
   rows: FinancialStatementRows[] | null;
-  /** Report periods, latest first, at most `limit` (default 8); null when the company has no report for the selection */
+  /** Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection */
   columns: FinancialStatementColumns[] | null;
 }
 
@@ -2226,7 +2226,7 @@ export interface FinancialStatementColumns {
 export interface FinancialStatementChartResponse {
   /** Account name; null when `account` is not found in the statement */
   name: string | null;
-  /** Data points per period, latest first, at most `limit` (default 8); null when the company has no report for the selection */
+  /** Data points per period, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection */
   points: FinancialStatementChartPoints[] | null;
   /** Charted account ID (echoes `account`); null when not found */
   account_id: string | null;
@@ -2245,7 +2245,7 @@ export interface FinancialStatementChartPoints {
 export interface KeystatResponse {
   /** Key statistics ordered by name (A-Z); statistics whose values are all 0 are omitted; null when none has a value */
   rows: KeystatRows[] | null;
-  /** Report periods, latest first, at most `limit` (default 8); null when the company has no data for the selection */
+  /** Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no data for the selection */
   columns: KeystatColumns[] | null;
 }
 
@@ -3662,7 +3662,7 @@ export interface StockRunningTradeParams {
   date: string;
   /** Nomor halaman, dimulai dari 1. Default: `1`. Min: `1`. Example: `1`. */
   page?: number;
-  /** Jumlah transaksi per halaman. Default: `50`. Min: `1`. Max: `500`. Example: `50`. */
+  /** Jumlah transaksi per halaman. Default: `50`. Min: `1`. Max: `1000`. Example: `50`. */
   limit?: number;
   /** Sisi transaksi: `BUY` = match di harga offer (inisiatif beli), `SELL` = match di harga bid (inisiatif jual), `ALL` = seluruh transaksi. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. Default: `ALL`. Example: `ALL`. */
   type?: "ALL" | "BUY" | "SELL";
@@ -3812,19 +3812,19 @@ export interface ShareholderRelationParams {
 
 /** Query parameters for `GET /analysis/shareholder/ksei/{code}`. */
 export interface ShareholderKSEIParams {
-  /** Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. Min: `1`. Max: `36`. Example: `6`. */
+  /** Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. Min: `1`. Max: `24`. Example: `6`. */
   range: number;
 }
 
 /** Query parameters for `GET /analysis/shareholder/classification/{code}`. */
 export interface ShareholderClassificationParams {
-  /** Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. Min: `1`. Max: `36`. Example: `6`. */
+  /** Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. Min: `1`. Max: `24`. Example: `6`. */
   range: number;
 }
 
 /** Query parameters for `GET /analysis/free-float/{code}`. */
 export interface FreeFloatParams {
-  /** Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. Min: `1`. Max: `36`. Example: `6`. */
+  /** Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. Min: `1`. Max: `24`. Example: `6`. */
   range: number;
 }
 
@@ -4050,7 +4050,7 @@ export interface TimeTableParams {
 
 /** Query parameters for `GET /analysis/price-seasonality/{code}`. */
 export interface PriceSeasonalityParams {
-  /** Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `3` untuk 3 tahun terakhir. Nilai efektif maksimal 20. Min: `1`. Max: `120`. Example: `3`. */
+  /** Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `2` untuk 2 tahun terakhir. Nilai efektif maksimal 2 (nilai lebih besar dibatasi ke 2). Min: `1`. Max: `120`. Example: `2`. */
   range: number;
 }
 
@@ -4134,9 +4134,9 @@ export interface InsiderChartParams {
 export interface FinancialStatementParams {
   /** Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). Example: `IS`. */
   statement: "BS" | "IS" | "CF";
-  /** Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Example: `FY`. */
-  type: "FY" | "Q" | "Q1" | "Q2" | "Q3" | "Q4";
-  /** Jumlah periode laporan terakhir yang ditampilkan. Default: `8`. Min: `1`. Max: `8`. Example: `8`. */
+  /** Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. Example: `FY`. */
+  type: "FY" | "Q" | "Q1" | "Q2" | "Q3";
+  /** Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). Min: `1`. Max: `8`. Example: `2`. */
   limit?: number;
 }
 
@@ -4144,9 +4144,9 @@ export interface FinancialStatementParams {
 export interface FinancialStatementChartParams {
   /** Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). Example: `IS`. */
   statement: "BS" | "IS" | "CF";
-  /** Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Example: `FY`. */
-  type: "FY" | "Q" | "Q1" | "Q2" | "Q3" | "Q4";
-  /** Jumlah periode laporan terakhir yang ditampilkan. Default: `8`. Min: `1`. Max: `8`. Example: `8`. */
+  /** Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. Example: `FY`. */
+  type: "FY" | "Q" | "Q1" | "Q2" | "Q3";
+  /** Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). Min: `1`. Max: `8`. Example: `2`. */
   limit?: number;
   /** ID akun laporan keuangan (string 32 karakter) yang akan ditampilkan sebagai grafik. Gunakan nilai `rows[].id` dari response `/analysis/financial-statement/{code}` dengan `statement` yang sama; ID yang tidak ditemukan menghasilkan `account_id`/`name` null dengan `amount` 0. Example: `4e2a2ad6e9b8adbfb2c135edf0f86f5e`. */
   account: string;
@@ -4154,17 +4154,17 @@ export interface FinancialStatementChartParams {
 
 /** Query parameters for `GET /analysis/keystat/{code}`. */
 export interface KeystatParams {
-  /** Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Example: `FY`. */
-  type: "FY" | "Q" | "Q1" | "Q2" | "Q3" | "Q4";
-  /** Jumlah periode terakhir yang ditampilkan. Default: `8`. Min: `1`. Max: `8`. Example: `8`. */
+  /** Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. Example: `FY`. */
+  type: "FY" | "Q" | "Q1" | "Q2" | "Q3";
+  /** Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). Min: `1`. Max: `8`. Example: `2`. */
   limit?: number;
 }
 
 /** Query parameters for `GET /analysis/keystat-chart/{code}`. */
 export interface KeystatChartParams {
-  /** Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Example: `FY`. */
-  type: "FY" | "Q" | "Q1" | "Q2" | "Q3" | "Q4";
-  /** Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `type=FY`. Default: `8`. Min: `1`. Max: `8`. Example: `3`. */
+  /** Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. Example: `FY`. */
+  type: "FY" | "Q" | "Q1" | "Q2" | "Q3";
+  /** Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). Min: `1`. Max: `8`. Example: `2`. */
   limit?: number;
   /** Nama rasio atau statistik kunci yang akan ditampilkan sebagai grafik, mis. `ROE`, `PER`, atau `PBV`. Gunakan nama yang sama persis dengan response `/analysis/keystat/{code}`. Example: `ROE`. */
   name: string;
@@ -4172,9 +4172,9 @@ export interface KeystatChartParams {
 
 /** Query parameters for `GET /analysis/flow-of-funds/{code}`. */
 export interface FlowOfFundsParams {
-  /** Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Example: `FY`. */
-  type: "FY" | "Q" | "Q1" | "Q2" | "Q3" | "Q4";
-  /** Jumlah periode terakhir yang ditampilkan. Default: `8`. Min: `1`. Max: `8`. Example: `8`. */
+  /** Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. Example: `FY`. */
+  type: "FY" | "Q" | "Q1" | "Q2" | "Q3";
+  /** Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). Min: `1`. Max: `8`. Example: `2`. */
   limit?: number;
 }
 
@@ -4354,6 +4354,10 @@ export interface NewsParams {
   limit?: number;
   /** Filter kode saham, mis. `BBCA` (opsional). Example: `BBCA`. */
   code?: string;
+  /** Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. Format: `YYYY-MM-DD`. Example: `2026-01-01`. */
+  from?: string;
+  /** Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. Format: `YYYY-MM-DD`. Example: `2026-01-31`. */
+  to?: string;
 }
 
 /** Query parameters for `GET /analysis/disclosure`. */
@@ -4366,5 +4370,9 @@ export interface DisclosureParams {
   code?: string;
   /** Filter tipe laporan (opsional, huruf besar/kecil bebas). Example: `public_expose`. */
   type?: "shareholder" | "financial" | "rups" | "volatility_explanation" | "press_release" | "public_expose" | "right_issue" | "dividen" | "ad_publication" | "use_of_proceeds" | "exchange_clarification" | "trading_suspension" | "operational_report" | "annual_report" | "financial_info" | "rating" | "structured_warrant" | "bond" | "management" | "buyback" | "ownership" | "capital_action" | "public_offering" | "material_transaction" | "agreement" | "corporate_group" | "articles_identity" | "legal" | "material_info" | "other";
+  /** Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. Format: `YYYY-MM-DD`. Example: `2026-01-01`. */
+  from?: string;
+  /** Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. Format: `YYYY-MM-DD`. Example: `2026-01-31`. */
+  to?: string;
 }
 
